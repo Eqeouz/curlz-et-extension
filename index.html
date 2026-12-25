@@ -23,11 +23,16 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Urbanist,system-ui,sans-serif;font-weig
 button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
 :focus-visible{outline:2px solid var(--brown);outline-offset:3px}
 .wrap{max-width:1240px;margin:auto;padding-inline:var(--pad)}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
-.pill:hover{background:var(--ink);color:#fff}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s,transform .15s}
+.pill:hover{background:var(--ink);color:#fff}.pill:active{transform:scale(.97)}
 .ghost{font:500 clamp(84px,21vw,300px)/.8 Urbanist,sans-serif;letter-spacing:-.06em;pointer-events:none;user-select:none;white-space:nowrap}
 .script{font-family:Script,cursive;color:var(--brown);line-height:.8;font-weight:400}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* motion: things that arrive as you scroll. The script adds .rv, so without it everything simply shows */
+.rv{opacity:0;transform:translateY(34px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s calc(var(--i,0)*.08s),transform .9s calc(var(--i,0)*.08s) cubic-bezier(.2,.8,.2,1)}
+.wipe{clip-path:inset(0 0 100% 0)}.wipe.in{clip-path:inset(0);transition:clip-path 1.2s cubic-bezier(.65,0,.2,1)}
+.fly{position:fixed;z-index:60;object-fit:cover;border-radius:12px;pointer-events:none;box-shadow:0 18px 40px rgb(42 21 10/.35)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -50,10 +55,19 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 .hero p{margin:22px 0 30px;max-width:34em;color:#F3DCCB;font-size:17px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .hair{position:relative;align-self:start;margin-top:-100px}
-.hero .hair img{display:block;width:100%;max-width:520px;height:auto;margin:auto;filter:saturate(1.18) drop-shadow(0 30px 30px rgb(70 35 10/.22));transform-origin:50% 0;animation:sway 9s ease-in-out infinite}
-.hero .script{position:absolute;right:-8px;bottom:2%;font-size:clamp(58px,7.4vw,104px);transform:rotate(-6deg);white-space:nowrap}
+.hero .hair img{display:block;width:100%;max-width:520px;height:auto;margin:auto;filter:saturate(1.18) drop-shadow(0 30px 30px rgb(70 35 10/.22));transform-origin:50% 0;will-change:transform,rotate;animation:drop-in 1.7s cubic-bezier(.22,.8,.3,1) both,sway 9s 1.7s ease-in-out infinite}
+.hero .script{position:absolute;right:calc(-8px - .35em);bottom:calc(2% - .45em);padding:.45em .35em;font-size:clamp(58px,7.4vw,104px);transform:rotate(-6deg);white-space:nowrap}
 @keyframes sway{50%{transform:rotate(1.3deg)}}
-@media(max-width:760px){.hero .wrap{display:block;min-height:0;padding-top:0;padding-bottom:44px}.hero .hair{margin:0 -16px;height:min(92vw,430px)}.hero .hair img{width:min(68vw,300px);margin-top:-20px}.hero .ghost{bottom:auto;top:min(66vw,300px);font-size:36vw}.hero .script{right:14px;bottom:-34px;font-size:54px}.hero h1{margin-top:64px}.hero p{margin:16px 0 24px}.hero .cta .pill{flex:1}}
+/* motion: hero */
+@keyframes drop-in{0%{transform:translateY(-85%) rotate(-3deg)}48%{transform:translateY(1.5%) rotate(2.4deg)}68%{transform:translateY(0) rotate(-1.3deg)}85%{transform:rotate(.6deg)}100%{transform:none}}
+@keyframes rise{from{transform:translateY(112%) rotate(4deg)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes ink{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.hero h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:0;padding:.08em .06em .2em 0;margin:-.08em -.06em -.2em 0;vertical-align:top}
+.hero h1 .w>span{display:inline-block;transform-origin:0 100%;animation:rise .85s calc(.12s + var(--i)*.07s) cubic-bezier(.2,.8,.2,1) both}
+.hero .copy p{animation:up .8s .75s cubic-bezier(.2,.8,.2,1) both}.hero .cta{animation:up .8s .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .script{-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 0 0/260% 100% no-repeat;mask:linear-gradient(100deg,#000 45%,transparent 55%) 0 0/260% 100% no-repeat;animation:ink 1.7s 1.25s cubic-bezier(.45,.1,.35,1) both}
+@media(max-width:760px){.hero .wrap{display:block;min-height:0;padding-top:0;padding-bottom:44px}.hero .hair{margin:0 -16px;height:min(92vw,430px)}.hero .hair img{width:min(68vw,300px);margin-top:-20px}.hero .ghost{bottom:auto;top:min(66vw,300px);font-size:36vw}.hero .script{right:calc(14px - .35em);bottom:calc(-34px - .45em);font-size:54px}.hero h1{margin-top:64px}.hero p{margin:16px 0 24px}.hero .cta .pill{flex:1}}
 </style>
 <header class="bar wrap"><nav aria-label="Main">
   <a href="#top"><img src="/img/wordmark.svg" width="720" height="65" alt="Curlz et Extension"></a>
@@ -67,7 +81,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
   <div class="wrap">
     <div class="hair"><img src="/img/hero.webp" srcset="/img/hero-s.webp 460w, /img/hero.webp 680w" sizes="(max-width:760px) 150px, 520px" fetchpriority="high" width="680" height="992" alt="Long honey blonde, copper and brown curls hanging down"><span class="script" aria-hidden="true">Pick your curl</span></div>
     <div class="copy">
-      <h1>Curls, waves and twists for every look</h1>
+      <h1><span class="w"><span style="--i:0">Curls,</span></span> <span class="w"><span style="--i:1">waves</span></span> <span class="w"><span style="--i:2">and</span></span> <span class="w"><span style="--i:3">twists</span></span> <span class="w"><span style="--i:4">for</span></span> <span class="w"><span style="--i:5">every</span></span> <span class="w"><span style="--i:6">look</span></span></h1>
       <p>French curls, bone straight, body wave, twists and human hair, sold from Port Harcourt. Choose yours and send the order on WhatsApp.</p>
       <div class="cta"><a class="pill dark" href="#shop">Shop hair</a><a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/2348168935245">Chat with us</a></div>
     </div>
@@ -124,7 +138,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 .how{padding-block:clamp(56px,8vw,112px)}
 .how h2{font-size:clamp(32px,4.2vw,52px);max-width:12em}
 .how ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
-.how li{border-top:1px solid var(--ink);padding-top:20px}.how h3{font-size:26px;margin-bottom:8px}.how li p{color:var(--soft)}
+.how li{background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 1px no-repeat;padding-top:21px}.how li.rv{background-size:0 1px}.how li.rv.in{background-size:100% 1px;transition:opacity .7s calc(var(--i)*.14s),transform .9s calc(var(--i)*.14s) cubic-bezier(.2,.8,.2,1),background-size 1.1s calc(var(--i)*.14s + .2s) cubic-bezier(.65,0,.2,1)}.how h3{font-size:26px;margin-bottom:8px}.how li p{color:var(--soft)}
 @media(max-width:760px){.how ol{grid-template-columns:1fr}}
 footer{background:var(--deep);color:#F3E9DF}
 footer .wrap{display:grid;grid-template-columns:1.3fr 1fr auto;gap:36px;padding-block:64px 96px;align-items:end}
@@ -215,9 +229,33 @@ const find=id=>PRODUCTS.find(p=>p.id===id), priceOf=p=>p.price==null?"Ask for pr
 const was=load(); let bag=(was.bag||[]).filter(i=>find(i.id)), cat="all", cur, pick, q;
 $("cname").value=was.name||""; $("carea").value=was.area||"";
 
+/* ---- motion ---- */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window);
+const seen=calm?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+function reveal(els,cls="rv",per=1){if(calm)return;[...els].forEach((el,i)=>{el.classList.add(cls);el.style.setProperty("--i",i%per);seen.observe(el)})}
+function toBag(img,done){
+  if(calm)return done();
+  const a=img.getBoundingClientRect(), b=$("openbag").getBoundingClientRect(), f=img.cloneNode();
+  f.removeAttribute("id"); f.className="fly"; Object.assign(f.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px"}); $("tag").close(); document.body.append(f);
+  const x=b.left+b.width/2-a.left-a.width/2, y=b.top+b.height/2-a.top-a.height/2;
+  const fl=f.animate([{transform:"none"},{transform:`translate(${x*.35}px,${y*.35-50}px) scale(.8) rotate(-7deg)`,offset:.4},{transform:`translate(${x}px,${y}px) scale(.12) rotate(10deg)`,opacity:.7}],{duration:620,easing:"cubic-bezier(.45,.05,.4,1)"});
+  const end=()=>{f.remove();drawBag();$("openbag").animate([{transform:"none"},{transform:"scale(1.16) rotate(-3deg)"},{transform:"scale(.95) rotate(2deg)"},{transform:"none"}],{duration:420,easing:"ease-out"});setTimeout(done,300)};
+  fl.onfinish=end; fl.oncancel=end;
+}
+/* the hero hair is a pendulum: scrolling and the mouse nudge it, then it settles and the loop stops */
+if(!calm){
+  const hair=document.querySelector(".hero .hair img"); let ang=0,vel=0,on=0,last=0,sy=scrollY,mx=null;
+  const tick=t=>{const dt=Math.min((t-last)/1000||.016,.033);last=t;vel+=(-26*ang-2.6*vel)*dt;ang+=vel*dt;ang=Math.max(-6,Math.min(6,ang));hair.style.rotate=ang.toFixed(3)+"deg";
+    if(Math.abs(ang)+Math.abs(vel)>.02)requestAnimationFrame(tick);else{on=0;ang=vel=0;hair.style.rotate="0deg"}};
+  const nudge=v=>{if(scrollY>innerHeight)return;vel=Math.max(-16,Math.min(16,vel+v));if(!on){on=1;last=performance.now();requestAnimationFrame(tick)}};
+  addEventListener("scroll",()=>{const d=scrollY-sy;sy=scrollY;nudge(d*.045)},{passive:true});
+  document.querySelector(".hero").addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(mx!==null)nudge((mx-e.clientX)*.03);mx=e.clientX},{passive:true});
+}
+
 function shop(){
   $("chips").innerHTML="<i></i>"+CATEGORIES.map(c=>`<button data-cat="${esc(c.id)}" aria-pressed="${c.id===cat}">${esc(c.label)}</button>`).join("")+"<i></i>";
   $("grid").innerHTML=PRODUCTS.filter(p=>cat==="all"||p.cat===cat).map((p,i)=>`<button class="card" data-open="${esc(p.id)}" ${p.inStock?"":"disabled"}><span class="ph"><img src="${esc(p.img)}" width="540" height="675" loading="lazy" decoding="async" alt=""></span><h3>${esc(p.name)}</h3><small>${esc(p.note)}</small><span class="row"><span>${p.inStock?esc(priceOf(p)):"Sold out"} <small>${p.price==null?"":esc(p.unit)}</small></span>${p.inStock?'<span class="plus"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>':""}</span></button>`).join("");
+  reveal($("grid").children,"rv",innerWidth>980?4:2);
 }
 function field(box,key,label,list,hint){
   $(box).innerHTML=list.length?`<span class="lab">${label}</span><div class="opts">${list.map(o=>`<button type="button" data-k="${key}" data-v="${esc(o)}" aria-pressed="${pick[key]===o}">${esc(o)}</button>`).join("")}</div>`
@@ -259,11 +297,13 @@ document.addEventListener("click",e=>{
 $("tform").addEventListener("submit",e=>{e.preventDefault();
   for(const k of["color","length"]){const f=$("i-"+k); if(f)pick[k]=f.value.trim()}
   const same=bag.find(i=>i.id===cur.id&&i.color===pick.color&&i.length===pick.length);
-  same?same.q+=q:bag.push({id:cur.id,...pick,q}); drawBag(); $("tag").close(); $("bag").showModal();
+  same?same.q+=q:bag.push({id:cur.id,...pick,q}); toBag($("timg"),()=>{drawBag();$("tag").close();$("bag").showModal()});
 });
 $("cname").addEventListener("input",link); $("carea").addEventListener("input",link);
 document.querySelectorAll(".wa").forEach(a=>a.href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(`Hi ${SHOP.name}, I have a question about your hair.`)}`);
 shop(); drawBag();
+reveal(document.querySelectorAll(".head h2,.chips,.real .t>*,.how h2"));reveal(document.querySelectorAll(".how li"),"rv",3);
+if(!calm){const im=document.querySelector(".real img");im.classList.add("wipe");new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){im.classList.add("in");o.disconnect()}}).observe(im.parentNode)}
 }
 </script>
 </body>
