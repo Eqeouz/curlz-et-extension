@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The only people who can open My Shop. Write the emails in lowercase.
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'REPLACE_WITH_ERNEST_EMAIL',
+          'REPLACE_WITH_ANGEL_EMAIL'
+        ];
+    }
+
+    match /shop/catalog {
+      allow get: if true;
+      allow create, update: if isOwner();
+    }
+    match /photos/{id} {
+      allow get: if true;
+      allow create, delete: if isOwner();
+    }
+    // My Shop reads this to check whether someone is allowed in. It never holds data.
+    match /private/access {
+      allow get: if isOwner();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
