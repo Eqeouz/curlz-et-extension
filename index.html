@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curlz et Extension</title>
-<meta name="claude:search" content="One-page online shop for Curlz et Extension, a hair extension seller in Port Harcourt. Shoppers filter hair by category, choose colour and length, add to a bag, and send the order to the shop on WhatsApp. Espresso, brown and peach storefront with large curls in the hero.">
+<meta name="claude:search" content="One-page online shop for Curlz et Extension, a hair extension seller in Port Harcourt. Shoppers filter hair by category, choose a colour, add to a bag, and send the order to the shop on WhatsApp. Espresso, brown and peach storefront with large curls in the hero.">
 <meta name="description" content="French curls, bone straight, body wave, twists, human hair and fashion wraps from Port Harcourt. Order on WhatsApp.">
 <meta name="theme-color" content="#5A3219">
 <link rel="icon" href="/img/ce.svg">
@@ -150,7 +150,7 @@ footer .pill{color:#fff;border-color:#fff;padding:0 24px}footer .pill:hover{back
 <section class="how wrap" id="order">
   <h2>Order in one WhatsApp message</h2>
   <ol>
-    <li><h3>Fill your bag</h3><p>Pick the hair, then tell us the colour, length and how many.</p></li>
+    <li><h3>Fill your bag</h3><p>Pick the hair, then tell us the colour and how many.</p></li>
     <li><h3>Send it to us</h3><p>Tap “Order on WhatsApp”. The message is already typed, so you only press send.</p></li>
     <li><h3>Confirm and pay</h3><p>We confirm stock and delivery cost, then share payment details in the chat.</p></li>
   </ol>
@@ -170,7 +170,7 @@ label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 input[type=text]{width:100%;height:48px;border:0;border-radius:10px;padding:0 14px;background:#fff;font-size:16px}
 .qty{display:inline-flex;align-items:center;border-radius:10px;background:#fff;color:var(--ink)}
 .qty button{width:44px;height:44px;font-size:20px}.qty output{min-width:24px;text-align:center;font-weight:600}
-/* the product sheet is her own hang tag: brown card, white notched panel, Style / Colour / Length */
+/* the product sheet is her own hang tag: brown card, white notched panel, the colour field */
 #tag{width:min(400px,calc(100vw - 24px));margin:auto;max-height:calc(100dvh - 24px);overflow:auto;border-radius:18px;background:var(--brown);color:#fff}
 #tag[open]{animation:drop .35s cubic-bezier(.2,.9,.3,1)}@keyframes drop{from{transform:translateY(-24px) rotate(-1.5deg);opacity:0}}
 #tag .top{position:relative;margin:14px 14px 0;background:#fff;color:var(--ink);border-radius:12px 12px 40px 0;display:flex;gap:14px;padding:12px;align-items:center}
@@ -203,7 +203,7 @@ input[type=text]{width:100%;height:48px;border:0;border-radius:10px;padding:0 14
 <dialog id="tag" aria-labelledby="tname">
   <div class="top"><img id="timg" alt=""><div><h2 id="tname"></h2><p id="tprice"></p></div><button class="x" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <form id="tform">
-    <div id="fcolor"></div><div id="flength"></div>
+    <div id="fcolor"></div>
     <div class="go"><div class="qty"><button type="button" data-q="-1" aria-label="One less">−</button><output id="tq">1</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="pill" type="submit">Add to bag</button></div>
   </form>
 </dialog>
@@ -262,9 +262,9 @@ function field(box,key,label,list,hint){
   :`<label for="i-${key}">${label}</label><input type="text" id="i-${key}" maxlength="60" placeholder="${hint}">`;
 }
 function openTag(id){
-  cur=find(id); if(!cur||!cur.inStock)return; q=1; pick={color:cur.colors[0]||"",length:cur.lengths[0]||""};
+  cur=find(id); if(!cur||!cur.inStock)return; q=1; pick={color:cur.colors[0]||"",length:""};
   $("timg").src=cur.img; $("tname").textContent=cur.name; $("tprice").textContent=priceOf(cur)+(cur.price!=null&&cur.unit?" "+cur.unit:""); $("tq").value=1;
-  field("fcolor","color","Colour",cur.colors,"e.g. black, or ask us"); field("flength","length","Length",cur.lengths,"e.g. 24 inches, or ask us");
+  field("fcolor","color","Colour",cur.colors,"e.g. black, or ask us");
   $("tag").showModal();
 }
 function message(){

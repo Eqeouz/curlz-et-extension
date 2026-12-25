@@ -42,7 +42,7 @@ function edit(p) {
   editing = p; photo = null; $("file").value = ""; $("err").textContent = "";
   $("dh").textContent = p ? "Change hair" : "Add new hair"; frame(p?.img);
   $("name").value = p?.name || ""; $("price").value = p?.price ? p.price.toLocaleString("en-NG") : ""; $("unit").value = p?.unit || ""; $("note").value = p?.note || "";
-  $("colors").value = (p?.colors || []).join(", "); $("lengths").value = (p?.lengths || []).join(", ");
+  $("colors").value = (p?.colors || []).join(", ");
   $("cat").replaceChildren(...(p ? [] : [make("option", { value: "", textContent: "Choose one" })]), ...categories.map(c => make("option", { value: c.id, textContent: c.label }))); $("cat").value = p?.cat || "";
   $("del").hidden = !p; armed(false); $("dlg").showModal(); $("form").scrollIntoView(); $("dlg").scrollTop = 0;
 }
@@ -69,7 +69,7 @@ $("form").onsubmit = async e => {
   $("err").textContent = miss; if (miss) return;
   working(true, "Saving…");
   try {
-    await call("PUT", editing?.id || "new", { name: $("name").value, price: price ? Number(price) : null, unit: $("unit").value, cat: $("cat").value, colors: words($("colors").value), lengths: words($("lengths").value), note: $("note").value, inStock: editing ? editing.inStock : true, photo: photo?.split(",")[1] });
+    await call("PUT", editing?.id || "new", { name: $("name").value, price: price ? Number(price) : null, unit: $("unit").value, cat: $("cat").value, colors: words($("colors").value), note: $("note").value, inStock: editing ? editing.inStock : true, photo: photo?.split(",")[1] });
     $("dlg").close(); toast("Saved. It's live on your site.");
   } catch (x) { $("err").textContent = x.message; }
   working(false);

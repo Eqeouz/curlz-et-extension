@@ -1,6 +1,6 @@
 // Everything Angel may want to change lives in this file.
 // price: a number in naira, or null to show "Ask for price".
-// colors / lengths: leave [] and the customer types what they want instead.
+// colors: leave [] and the customer types the colour they want. lengths is not used.
 const SHOP = {
   name: "Curlz et Extension",
   whatsapp: "2348168935245", // country code first, no + and no spaces
