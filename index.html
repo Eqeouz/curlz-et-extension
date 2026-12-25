@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curlz et Extension</title>
+<meta name="claude:search" content="One-page online shop for Curlz et Extension, a hair extension seller in Port Harcourt. Shoppers filter hair by category, choose colour and length, add to a bag, and send the order to the shop on WhatsApp. Espresso, brown and peach storefront with large curls in the hero.">
+<meta name="description" content="French curls, bone straight, body wave, twists, human hair and fashion wraps from Port Harcourt. Order on WhatsApp.">
+<meta name="theme-color" content="#5A3219">
+<link rel="icon" href="/img/ce.svg">
+<link rel="preload" href="/fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Urbanist;src:url(/fonts/urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Urbanist;src:url(/fonts/urbanist-naira.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20A6}
+@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(/fonts/manrope-naira.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+20A6}
+@font-face{font-family:Script;src:url(/fonts/script.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;/* every colour is the logo brown, lighter or darker */--brown:#88512A;--deep:#2A150A;--cocoa:#5A3219;--caramel:#C98A5C;--peach:#F0C8AA;--shell:#FCF3EC;--sand:var(--peach);--cream:#F9E6D8;--paper:var(--shell);--ink:#2A150A;--soft:#76533C;--line:#E3BD9F;--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Urbanist,system-ui,sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:var(--pad)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:#fff}
+.ghost{font:500 clamp(84px,21vw,300px)/.8 Urbanist,sans-serif;letter-spacing:-.06em;pointer-events:none;user-select:none;white-space:nowrap}
+.script{font-family:Script,cursive;color:var(--brown);line-height:.8;font-weight:400}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:12px;z-index:5;height:0}
+.bar nav{display:flex;align-items:center;gap:28px;height:60px;padding:0 10px 0 20px;border-radius:16px;background:rgb(252 243 236/.95);box-shadow:0 6px 24px rgb(42 21 10/.16)}
+.bar img{width:clamp(150px,18vw,200px);height:auto;display:block}
+.bar a{text-decoration:none}.bar .l{font-weight:500;font-size:15px}.bar .l:hover{color:var(--brown)}.bar .l:nth-of-type(2){margin-left:auto}
+.bagbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--brown);color:#fff;font-weight:600;font-size:15px}
+.bagbtn:hover{background:var(--deep)}
+@media(max-width:760px){.bar .l{display:none}.bagbtn{margin-left:auto}}
+.hero{position:relative;background:radial-gradient(70% 80% at 74% 34%,#8F5630,transparent),linear-gradient(#5A3219,#2A150A);color:#fff;overflow:hidden}
+.hero .pill{border-color:var(--peach);color:var(--peach)}.hero .pill.dark,.hero .pill:hover{background:var(--peach);color:var(--ink)}.hero .pill.dark:hover{background:#fff;border-color:#fff}.hero .script{color:var(--peach)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:min(820px,100svh);padding-top:96px}
+.hero .ghost{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);color:var(--caramel);opacity:.22}
+.hero .copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,6.2vw,84px);max-width:9.5em}
+.hero p{margin:22px 0 30px;max-width:34em;color:#F3DCCB;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .hair{position:relative;align-self:start;margin-top:-100px}
+.hero .hair img{display:block;width:100%;max-width:520px;height:auto;margin:auto;filter:saturate(1.18) drop-shadow(0 30px 30px rgb(70 35 10/.22));transform-origin:50% 0;animation:sway 9s ease-in-out infinite}
+.hero .script{position:absolute;right:-8px;bottom:2%;font-size:clamp(58px,7.4vw,104px);transform:rotate(-6deg);white-space:nowrap}
+@keyframes sway{50%{transform:rotate(1.3deg)}}
+@media(max-width:760px){.hero .wrap{display:block;min-height:0;padding-top:0;padding-bottom:44px}.hero .hair{margin:0 -16px;height:min(92vw,430px)}.hero .hair img{width:min(68vw,300px);margin-top:-20px}.hero .ghost{bottom:auto;top:min(66vw,300px);font-size:36vw}.hero .script{right:14px;bottom:-34px;font-size:54px}.hero h1{margin-top:64px}.hero p{margin:16px 0 24px}.hero .cta .pill{flex:1}}
+</style>
+<header class="bar wrap"><nav aria-label="Main">
+  <a href="#top"><img src="/img/wordmark.svg" width="720" height="65" alt="Curlz et Extension"></a>
+  <a class="l" href="#shop">Shop</a><a class="l" href="#order">How to order</a><a class="l" href="#contact">Contact</a>
+  <button class="bagbtn" id="openbag"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Bag <span id="count">0</span></button>
+</nav></header>
+
+<main id="top">
+<section class="hero">
+  <div class="ghost" aria-hidden="true">curlz</div>
+  <div class="wrap">
+    <div class="hair"><img src="/img/hero.webp" srcset="/img/hero-s.webp 460w, /img/hero.webp 680w" sizes="(max-width:760px) 150px, 520px" fetchpriority="high" width="680" height="992" alt="Long honey blonde, copper and brown curls hanging down"><span class="script" aria-hidden="true">Pick your curl</span></div>
+    <div class="copy">
+      <h1>Curls, waves and twists for every look</h1>
+      <p>French curls, bone straight, body wave, twists and human hair, sold from Port Harcourt. Choose yours and send the order on WhatsApp.</p>
+      <div class="cta"><a class="pill dark" href="#shop">Shop hair</a><a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/2348168935245">Chat with us</a></div>
+    </div>
+  </div>
+</section>
+<style>@media(min-width:761px){.hero .hair{order:2}}</style>
+
+<style>
+.shop{padding-block:clamp(48px,8vw,104px)}
+.head{position:relative;text-align:center;padding-top:clamp(40px,8vw,110px)}
+.head .ghost{position:absolute;inset:0 0 auto;font-size:clamp(84px,17vw,220px);background:linear-gradient(var(--peach) 20%,var(--shell) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin-top:-.12em}
+.head h2{position:relative;font-size:clamp(32px,4.2vw,52px)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px calc(var(--pad)*-1) 24px;padding:4px var(--pad)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+.chips button:hover{border-color:var(--ink)}
+.chips i{margin:auto;width:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;width:100%}
+.card .ph{border-radius:14px;overflow:hidden;background:var(--cream);aspect-ratio:4/5}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card h3{font-size:20px;margin-top:14px;line-height:1.2;letter-spacing:-.01em}
+.card small{font-size:14px;color:var(--soft);display:block;margin-top:2px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-weight:600;font-size:15px}
+.card .row small{display:inline;font-weight:400}
+.plus{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);transition:.2s}
+.card:hover .plus{background:var(--brown);border-color:var(--brown);color:#fff}
+.card[disabled]{cursor:default;opacity:.55}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+@media(max-width:760px){.card h3{font-size:18px}.chips i{display:none}}
+</style>
+<section class="shop wrap" id="shop">
+  <div class="head"><div class="ghost" aria-hidden="true">the hair</div><h2>Shop by category</h2></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.real{background:var(--peach)}
+.real .wrap{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,88px);align-items:center;padding-inline:0 var(--pad)}
+.real img{display:block;width:100%;height:clamp(420px,54vw,640px);object-fit:cover;object-position:60% 30%}
+.real h2{font-size:clamp(36px,5vw,64px)}.real p{margin:18px 0 28px;max-width:30em;color:#5A3219}
+.real .pill{background:var(--brown);border-color:var(--brown);color:#fff}.real .pill:hover{background:var(--deep)}
+@media(max-width:760px){.real .wrap{grid-template-columns:1fr;padding:0}.real .t{padding:8px var(--pad) 52px}}
+</style>
+<section class="real"><div class="wrap">
+  <img src="/img/angel-bodywave.webp" width="660" height="830" loading="lazy" alt="Angel holding honey blonde and dark brown body wave extensions in front of her stock shelves">
+  <div class="t"><h2>Body wave, straight from the shelf</h2><p>Honey blonde and dark brown, held up in the shop so you can see the wave and the shine for yourself.</p><button class="pill" data-open="bodywave">Choose your colour</button></div>
+</div></section>
+
+<style>
+.how{padding-block:clamp(56px,8vw,112px)}
+.how h2{font-size:clamp(32px,4.2vw,52px);max-width:12em}
+.how ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.how li{border-top:1px solid var(--ink);padding-top:20px}.how h3{font-size:26px;margin-bottom:8px}.how li p{color:var(--soft)}
+@media(max-width:760px){.how ol{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#F3E9DF}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr auto;gap:36px;padding-block:64px 96px;align-items:end}
+footer .mark{width:120px;height:66px;background:var(--peach);-webkit-mask:url(/img/ce.svg) center/contain no-repeat;mask:url(/img/ce.svg) center/contain no-repeat;margin-bottom:22px}
+footer h2{font-size:clamp(28px,3.4vw,42px)}footer p{color:var(--caramel)}footer a{display:inline-block;padding:6px 0;text-underline-offset:4px}
+footer .pill{color:#fff;border-color:#fff;padding:0 24px}footer .pill:hover{background:#fff;color:var(--ink)}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr;align-items:start}}
+</style>
+<section class="how wrap" id="order">
+  <h2>Order in one WhatsApp message</h2>
+  <ol>
+    <li><h3>Fill your bag</h3><p>Pick the hair, then tell us the colour, length and how many.</p></li>
+    <li><h3>Send it to us</h3><p>Tap “Order on WhatsApp”. The message is already typed, so you only press send.</p></li>
+    <li><h3>Confirm and pay</h3><p>We confirm stock and delivery cost, then share payment details in the chat.</p></li>
+  </ol>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><div class="mark" role="img" aria-label="CE monogram"></div><h2>The extension archive</h2><p>Port Harcourt, Nigeria</p></div>
+  <div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/2348168935245">WhatsApp: 0816 893 5245</a><br><a target="_blank" rel="noopener" href="https://www.instagram.com/curlz.extension">Instagram: @curlz.extension</a><br><a target="_blank" rel="noopener" href="https://www.tiktok.com/@curlz.extension">TikTok: @curlz.extension</a></div>
+  <a class="pill" href="#shop">Shop hair</a>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:none;max-width:none;max-height:none}
+dialog::backdrop{background:rgb(42 21 10/.6)}
+.x{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cream);flex:none}
+label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text]{width:100%;height:48px;border:0;border-radius:10px;padding:0 14px;background:#fff;font-size:16px}
+.qty{display:inline-flex;align-items:center;border-radius:10px;background:#fff;color:var(--ink)}
+.qty button{width:44px;height:44px;font-size:20px}.qty output{min-width:24px;text-align:center;font-weight:600}
+/* the product sheet is her own hang tag: brown card, white notched panel, Style / Colour / Length */
+#tag{width:min(400px,calc(100vw - 24px));margin:auto;max-height:calc(100dvh - 24px);overflow:auto;border-radius:18px;background:var(--brown);color:#fff}
+#tag[open]{animation:drop .35s cubic-bezier(.2,.9,.3,1)}@keyframes drop{from{transform:translateY(-24px) rotate(-1.5deg);opacity:0}}
+#tag .top{position:relative;margin:14px 14px 0;background:#fff;color:var(--ink);border-radius:12px 12px 40px 0;display:flex;gap:14px;padding:12px;align-items:center}
+#tag .top::before{content:"";position:absolute;top:8px;left:50%;width:14px;height:14px;border-radius:50%;margin-left:-7px;background:var(--brown);z-index:1}
+#tag .top img{width:104px;height:130px;object-fit:cover;border-radius:8px}
+#tag .top .x{position:absolute;right:6px;top:6px}
+#tag h2{font-size:25px;margin:26px 0 4px}#tag .top p{font-size:15px;color:var(--soft)}
+#tag form{padding:18px 20px 20px;display:grid;gap:14px}
+#tag .opts{display:flex;flex-wrap:wrap;gap:8px}
+#tag .opts button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgb(255 255 255/.6);font-size:15px}
+#tag .opts button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#tag .go{display:flex;gap:12px;align-items:stretch}#tag .go .pill{flex:1;background:var(--deep);border-color:var(--deep);color:#fff}
+#tag .go .pill:hover{background:#fff;color:var(--ink)}#tag input{color:var(--ink)}#tag :focus-visible{outline-color:#fff}
+#bag{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);height:100dvh;background:var(--shell)}
+#bag[open]{animation:in .3s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{transform:translateX(60px);opacity:0}}
+#bag .in{display:flex;flex-direction:column;height:100%}
+#bag header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}#bag h2{font-size:30px}
+#items{flex:1;overflow:auto;padding:0 20px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.it img{width:72px;height:90px;object-fit:cover;border-radius:8px;grid-row:1/3}.it b{display:block;line-height:1.25}.it small{color:var(--soft);font-size:14px;display:block}
+.it .p{font-weight:600;align-self:start;text-align:right;font-size:15px}.it .qty{background:var(--cream);justify-self:start}.it .rm{font-size:14px;text-decoration:underline;color:var(--soft);min-height:44px}
+#bag .ft{background:var(--cream);padding:16px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:600 22px Urbanist,sans-serif}
+#bag .ft p{font-size:14px;color:var(--soft)}
+.send{background:#1F7A4A;border-color:#1F7A4A;color:#fff;gap:10px;min-height:54px}.send:hover{background:#17633B;border-color:#17633B}
+.empty{padding:56px 0;text-align:center;color:var(--soft)}.empty .pill{margin-top:18px;color:var(--ink)}
+.empty .pill:hover{color:#fff}
+</style>
+<dialog id="tag" aria-labelledby="tname">
+  <div class="top"><img id="timg" alt=""><div><h2 id="tname"></h2><p id="tprice"></p></div><button class="x" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form id="tform">
+    <div id="fcolor"></div><div id="flength"></div>
+    <div class="go"><div class="qty"><button type="button" data-q="-1" aria-label="One less">−</button><output id="tq">1</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="pill" type="submit">Add to bag</button></div>
+  </form>
+</dialog>
+<dialog id="bag" aria-labelledby="bagh"><div class="in">
+  <header><h2 id="bagh">Your bag</h2><button class="x" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div id="items"></div>
+  <div class="ft" id="ft">
+    <div class="two"><div><label for="cname">Your name</label><input type="text" id="cname" autocomplete="name"></div><div><label for="carea">Delivery area</label><input type="text" id="carea" autocomplete="address-level2"></div></div>
+    <div class="tot"><span id="tl">Total</span><span id="tv"></span></div>
+    <p id="tn"></p>
+    <a class="pill send" id="send" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+</div></dialog>
+
+<script src="/products.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), naira=n=>"₦"+n.toLocaleString("en-NG");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=()=>{try{return JSON.parse(localStorage.getItem("curlz-bag"))||{}}catch{return{}}};
+const save=()=>{try{localStorage.setItem("curlz-bag",JSON.stringify({bag,name:$("cname").value,area:$("carea").value}))}catch{}};
+const find=id=>PRODUCTS.find(p=>p.id===id), priceOf=p=>p.price==null?"Ask for price":naira(p.price);
+const was=load(); let bag=(was.bag||[]).filter(i=>find(i.id)), cat="all", cur, pick, q;
+$("cname").value=was.name||""; $("carea").value=was.area||"";
+
+function shop(){
+  $("chips").innerHTML="<i></i>"+CATEGORIES.map(c=>`<button data-cat="${esc(c.id)}" aria-pressed="${c.id===cat}">${esc(c.label)}</button>`).join("")+"<i></i>";
+  $("grid").innerHTML=PRODUCTS.filter(p=>cat==="all"||p.cat===cat).map((p,i)=>`<button class="card" data-open="${esc(p.id)}" ${p.inStock?"":"disabled"}><span class="ph"><img src="${esc(p.img)}" width="540" height="675" loading="lazy" decoding="async" alt=""></span><h3>${esc(p.name)}</h3><small>${esc(p.note)}</small><span class="row"><span>${p.inStock?esc(priceOf(p)):"Sold out"} <small>${p.price==null?"":esc(p.unit)}</small></span>${p.inStock?'<span class="plus"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>':""}</span></button>`).join("");
+}
+function field(box,key,label,list,hint){
+  $(box).innerHTML=list.length?`<span class="lab">${label}</span><div class="opts">${list.map(o=>`<button type="button" data-k="${key}" data-v="${esc(o)}" aria-pressed="${pick[key]===o}">${esc(o)}</button>`).join("")}</div>`
+  :`<label for="i-${key}">${label}</label><input type="text" id="i-${key}" maxlength="60" placeholder="${hint}">`;
+}
+function openTag(id){
+  cur=find(id); if(!cur||!cur.inStock)return; q=1; pick={color:cur.colors[0]||"",length:cur.lengths[0]||""};
+  $("timg").src=cur.img; $("tname").textContent=cur.name; $("tprice").textContent=priceOf(cur)+(cur.price!=null&&cur.unit?" "+cur.unit:""); $("tq").value=1;
+  field("fcolor","color","Colour",cur.colors,"e.g. black, or ask us"); field("flength","length","Length",cur.lengths,"e.g. 24 inches, or ask us");
+  $("tag").showModal();
+}
+function message(){
+  let total=0,ask=0;
+  const lines=bag.map((i,n)=>{const p=find(i.id),d=[i.color,i.length].filter(Boolean).join(", "); if(p.price==null)ask++; else total+=p.price*i.q;
+    return `${n+1}. ${p.name}${d?` (${d})`:""} x ${i.q}: ${p.price==null?"please send price":naira(p.price*i.q)}`});
+  const name=$("cname").value.trim(), area=$("carea").value.trim();
+  const sum=total?`${ask?"Total so far":"Total"}: ${naira(total)}`:"";
+  return {total,ask,text:[`Hi ${SHOP.name}, I'd like to order:`,"",...lines,"",sum,name&&`Name: ${name}`,area&&`Delivery area: ${area}`].filter((l,i)=>l||(l===""&&i<lines.length+3&&i!==lines.length+3)).join("\n").trim()};
+}
+function link(){ $("send").href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(message().text)}`; save(); }
+function drawBag(){
+  $("count").textContent=bag.reduce((a,i)=>a+i.q,0); $("ft").hidden=!bag.length; $("ft").style.display=bag.length?"":"none";
+  $("items").innerHTML=bag.length?bag.map((i,n)=>{const p=find(i.id);return `<div class="it"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.name)}</b><small>${esc([i.color,i.length].filter(Boolean).join(", "))}</small></div><span class="p">${p.price==null?"Ask":naira(p.price*i.q)}</span><div class="qty"><button data-n="${n}" data-d="-1" aria-label="One less">−</button><output>${i.q}</output><button data-n="${n}" data-d="1" aria-label="One more">+</button></div><button class="rm" data-n="${n}" data-d="0">Remove</button></div>`}).join("")
+  :`<div class="empty"><p>Nothing here yet.</p><button class="pill" data-close>Find your hair</button></div>`;
+  const m=message(); $("tl").textContent=m.ask?"Total so far":"Total"; $("tv").textContent=m.total?naira(m.total):"On request";
+  $("tn").textContent=(m.ask?"We’ll send prices for the items marked “Ask”. ":"")+"Delivery is added in the chat."; link();
+}
+document.addEventListener("click",e=>{
+  if(e.target.nodeName==="DIALOG"){e.target.close();return}
+  const b=e.target.closest("button"); if(!b)return; const d=b.dataset;
+  if(d.cat){cat=d.cat;shop();document.querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true})}
+  else if(d.open)openTag(d.open);
+  else if("close" in d)b.closest("dialog").close();
+  else if(d.q){q=Math.max(1,q+ +d.q);$("tq").value=q}
+  else if(d.k){pick[d.k]=d.v;b.parentNode.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b))}
+  else if(d.n){const i=bag[d.n]; i.q=+d.d?i.q+ +d.d:0; bag=bag.filter(x=>x.q>0); drawBag()}
+  else if(b.id==="openbag")$("bag").showModal();
+});
+$("tform").addEventListener("submit",e=>{e.preventDefault();
+  for(const k of["color","length"]){const f=$("i-"+k); if(f)pick[k]=f.value.trim()}
+  const same=bag.find(i=>i.id===cur.id&&i.color===pick.color&&i.length===pick.length);
+  same?same.q+=q:bag.push({id:cur.id,...pick,q}); drawBag(); $("tag").close(); $("bag").showModal();
+});
+$("cname").addEventListener("input",link); $("carea").addEventListener("input",link);
+document.querySelectorAll(".wa").forEach(a=>a.href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(`Hi ${SHOP.name}, I have a question about your hair.`)}`);
+shop(); drawBag();
+}
+</script>
+</body>
+</html>
